@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>管理后台 · AI 饮食识别与日常健康顾问</title>
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<!-- 登录 -->
+<section id="login" class="login hidden">
+  <div class="login-card">
+    <div class="login-mascot">🥗</div>
+    <h1>平台管理后台</h1>
+    <p class="muted">AI 饮食识别与日常健康顾问 · 仅管理员可用</p>
+    <form id="loginForm">
+      <label>管理员账号<input id="acc" value="admin" required /></label>
+      <label>密码<input id="pwd" type="password" placeholder="默认 admin123" required /></label>
+      <button class="btn primary block" type="submit">登录管理后台</button>
+      <p class="err" id="loginErr"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 主界面（完整六大模块 + 更新记录） -->
+<section id="shell" class="shell hidden">
+  <aside class="side">
+    <div class="brand"><span>食</span><div><b>管理后台</b><small>ADMIN STUDIO</small></div></div>
+    <nav>
+      <a data-v="overview" class="active">📊 数据看板</a>
+      <a data-v="ai">✨ AI 引擎与模板</a>
+      <a data-v="audit">🛡️ 内容审核</a>
+      <a data-v="users">👥 用户管理</a>
+      <a data-v="foods">🥗 食物热量库</a>
+      <a data-v="tags">🏷️ 标签字典</a>
+      <a data-v="feedbacks">💬 反馈管理</a>
+      <a data-v="logs">📝 更新记录</a>
+      <a href="/" target="_blank">↗ 打开用户前台</a>
+      <a id="logout">退出登录</a>
+    </nav>
+    <div class="side-foot">v0.7.0 · SQL Server 直连</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <span class="kicker" id="subKicker">DASHBOARD</span>
+        <h2 id="title">数据看板</h2>
+      </div>
+      <div class="who"><span id="who"></span></div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</section>
+
+<div id="modal" class="modal hidden"><div class="modal-card" id="modalCard"></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

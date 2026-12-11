@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f2e6" />
+<title>AI 饮食识别与日常健康顾问 · Diet Advisor</title>
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+<!-- 图标与吉祥物精灵 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-mascot" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="176" rx="54" ry="9" fill="#2f7a57" opacity=".10"/>
+    <path d="M44 104h112c-3 34-24 56-56 56s-53-22-56-56z" fill="#fffdf7" stroke="#17483a" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="104" rx="56" ry="13" fill="#cdebdD" stroke="#17483a" stroke-width="4"/>
+    <ellipse cx="100" cy="104" rx="44" ry="8" fill="#f6dc9b"/>
+    <path d="M100 96V66" stroke="#17483a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M100 80c-14-2-22-12-20-24 14 1 22 11 20 24z" fill="#9ccfb2" stroke="#17483a" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M100 76c14-2 22-12 20-24-14 1-22 11-20 24z" fill="#9ccfb2" stroke="#17483a" stroke-width="3.4" stroke-linejoin="round"/>
+    <circle cx="82" cy="126" r="5" fill="#1d2a22"/>
+    <circle cx="118" cy="126" r="5" fill="#1d2a22"/>
+    <ellipse cx="69" cy="138" rx="9" ry="5.4" fill="#f4c6ae"/>
+    <ellipse cx="131" cy="138" rx="9" ry="5.4" fill="#f4c6ae"/>
+    <path d="M92 138q8 7 16 0" stroke="#1d2a22" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+    <path d="M60 84q-6-10 2-16M140 84q6-10-2-16" stroke="#b9c9bd" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>
+  </symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.4 12 4.8l8 6.6"/><path d="M6.2 10.3V19h11.6v-8.7"/><path d="M10 19v-4.2h4V19"/></symbol>
+  <symbol id="ic-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5h15"/><path d="M7 19.5v-6"/><path d="M12 19.5V7"/><path d="M17 19.5v-9"/><circle cx="12" cy="4.3" r="1.2"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15v9.2H9.6L5.5 19l.2-3.3h-1.2z"/><path d="M8.5 10.4h7"/><path d="M8.5 12.9h4.5"/></symbol>
+  <symbol id="ic-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.4"/><path d="M12 8v4.4l3 1.8"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4.6 2.3 4.7 5.2.7-3.8 3.6.9 5.1-4.6-2.5-4.6 2.5.9-5.1L4.5 10l5.2-.7z"/></symbol>
+  <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.6v2M12 17.4v2M4.6 12h2M17.4 12h2M6.8 6.8l1.4 1.4M15.8 15.8l1.4 1.4M17.2 6.8l-1.4 1.4M8.2 15.8l-1.4 1.4"/></symbol>
+  <symbol id="ic-me" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.6"/><path d="M5.4 19.2c1.2-3.4 3.6-5 6.6-5s5.4 1.6 6.6 5"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="ic-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/><path d="M8 12h8M12 8v8"/></symbol>
+  <symbol id="ic-water" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3.2 3.7 5.4 6.4 5.4 9.2a5.4 5.4 0 1 1-10.8 0c0-2.8 2.2-5.5 5.4-9.2z"/><path d="M9.4 14.2c.3 1.1 1.1 1.8 2.2 2"/></symbol>
+  <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6c.5 3.1-1.7 4.2-2.7 6.1-.8 1.5-.3 2.8.7 3.5.2-1.3 1-2.3 2.1-3 .5 2.6 3.4 3.5 3.4 6.2a4.9 4.9 0 0 1-9.8 0c0-4.2 3-6.5 6.3-12.8z"/></symbol>
+  <symbol id="ic-weight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="15" rx="4"/><path d="M8 9.5h8M12 9.5v4"/><circle cx="12" cy="15.8" r="1.1"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M18.5 15.5 19 17l1.5.5-1.5.5-.5 1.5-.5-1.5L16.5 17l1.5-.5z"/></symbol>
+  <symbol id="ic-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5h16c0 4.6-3.6 7.7-8 7.7s-8-3.1-8-7.7z"/><path d="M9 11.5c0-2 1.3-3.4 3-3.4s3 1.4 3 3.4"/><path d="M7.5 8.2c.7-.9.7-1.9 0-2.8M12 7.6c.7-.9.7-1.9 0-2.8M16.5 8.2c.7-.9.7-1.9 0-2.8"/><path d="M7 21h10"/></symbol>
+  <symbol id="ic-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.8v3M15.5 3.8v3"/><path d="m9 14.4 1.8 1.8 4-4"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.6V12l3 1.9"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="decor" aria-hidden="true">
+  <span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span>
+  <svg class="botanical bo-1" viewBox="0 0 200 260">
+    <path d="M100 252C100 192 100 122 100 42"/>
+    <path d="M100 202c-40-6-58-30-56-66 38 6 58 30 56 66z"/>
+    <path d="M100 162c36-6 52-28 50-60-34 6-52 28-50 60z"/>
+    <path d="M100 122c-30-5-44-24-42-52 28 5 44 24 42 52z"/>
+    <path d="M100 84c26-4 38-20 36-44-24 5-38 20-36 44z"/>
+  </svg>
+  <svg class="botanical bo-2" viewBox="0 0 200 260">
+    <path d="M100 252C100 192 100 122 100 42"/>
+    <path d="M100 206c-38-6-56-28-54-62 36 6 56 28 54 62z"/>
+    <path d="M100 166c34-6 50-26 48-56-32 6-50 26-48 56z"/>
+    <path d="M100 126c-28-5-42-22-40-48 26 5 42 22 40 48z"/>
+  </svg>
+  <div class="ring-deco"></div>
+  <span class="pollen p1"></span><span class="pollen p2"></span><span class="pollen p3"></span>
+  <span class="pollen p4"></span><span class="pollen p5"></span><span class="pollen p6"></span>
+</div>
+
+<div id="root">
+  <!-- 登录 -->
+  <section id="auth" class="auth hidden">
+    <div class="auth-brand">
+      <div class="auth-plate"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#ic-mascot"/></svg></div>
+      <div class="auth-en">DIET · ADVISOR · AI STUDIO · v0.9</div>
+      <h1>把每一餐<br/>吃得<em>明白</em>一点</h1>
+      <div class="auth-rule"></div>
+      <p>拍一张照片，AI 精准定位菜品、分量与营养结构；<br/>联动多模型引擎，按个人档案生成专属食谱与习惯建议。</p>
+      <ul class="brand-points">
+        <li>多模态视觉识别 + 2D 菜品空间 AR 热量标签 + AI 对话微调</li>
+        <li>支持豆包视觉、DeepSeek 与 Google Gemini 4 / Nano Banana 协同</li>
+        <li>全栈 SQL Server 跨端同步；只谈饮食作息，不做诊断、不开药</li>
+      </ul>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="tab active" data-mode="login">登录</button>
+        <button class="tab" data-mode="register">注册</button>
+      </div>
+      <form id="authForm" autocomplete="on">
+        <label class="field"><span>账号</span><input id="acc" required minlength="3" placeholder="3—30 位字母或数字" /></label>
+        <label class="field" id="nickField" style="display:none"><span>昵称</span><input id="nick" placeholder="怎么称呼你" /></label>
+        <label class="field"><span>密码</span><input id="pwd" type="password" required minlength="6" placeholder="至少 6 位" /></label>
+        <button class="btn primary block" id="authSubmit" type="submit">登录</button>
+        <p class="hint" id="authHint">演示账号：demo / demo123（管理员：admin / admin123）</p>
+        <p class="err" id="authErr"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 主界面 -->
+  <section id="shell" class="shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="brand-mark sm">食</span>
+        <div><b>饮食健康顾问</b><small>AI DIET ADVISOR</small></div>
+      </div>
+      <nav class="side-nav">
+        <a data-view="home" class="active"><svg><use href="#ic-home"/></svg><span class="nv"><b>今日饮食</b><small>AI RECOGNIZE</small></span></a>
+        <a data-view="food"><svg><use href="#ic-food"/></svg><span class="nv"><b>食物图鉴</b><small>FOOD ATLAS</small></span></a>
+        <a data-view="plan"><svg><use href="#ic-plan"/></svg><span class="nv"><b>AI 定制食谱</b><small>AI MEAL PLAN</small></span></a>
+        <a data-view="report"><svg><use href="#ic-report"/></svg><span class="nv"><b>饮食报告</b><small>REPORT</small></span></a>
+        <a data-view="history"><svg><use href="#ic-history"/></svg><span class="nv"><b>历史记录</b><small>HISTORY</small></span></a>
+        <a data-view="collect"><svg><use href="#ic-star"/></svg><span class="nv"><b>我的收藏</b><small>SAVED</small></span></a>
+        <a data-view="chat"><svg><use href="#ic-chat"/></svg><span class="nv"><b>AI 营养师</b><small>NUTRITIONIST</small></span><em class="nav-badge">辅助</em></a>
+        <a data-view="settings"><svg><use href="#ic-settings"/></svg><span class="nv"><b>我的设置</b><small>SETTINGS</small></span></a>
+      </nav>
+      <button class="side-foot engine-pill" id="btnSideEngine" title="查看或切换 AI 模型引擎">
+        <span class="dot" id="sideDot"></span>
+        <span id="sideStatus">AI 检测中…</span>
+        <i class="engine-gear">⚙</i>
+      </button>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="tb-left">
+          <span class="tb-kicker" id="pageKicker">OVERVIEW</span>
+          <h2 id="pageTitle">今日饮食</h2>
+          <span class="tb-sub" id="pageSub"></span>
+        </div>
+        <div class="tb-right">
+          <button class="theme-chip" id="btnTheme" title="切换界面主题风格">
+            <span class="theme-swatch" id="themeSwatch"></span>
+            <span id="themeLabel">松柏图鉴</span>
+          </button>
+          <button class="model-chip" id="btnTopEngine" title="点击配置或切换 AI 引擎">
+            <span class="dot" id="topDot"></span>
+            <span id="topEngineLabel">AI 引擎</span>
+          </button>
+          <div class="date-chip"><i id="tbDate">12.10</i><span id="tbWeek">周四</span></div>
+          <button class="top-scan" id="btnUploadTop"><svg><use href="#ic-scan"/></svg><span>拍照识别</span></button>
+          <div class="avatar" id="avatar" title="个人档案与设置">U</div>
+          <span class="uname" id="uname"></span>
+        </div>
+      </header>
+      <div id="aiOfflineBanner" class="ai-offline-banner hidden">
+        <span>⚠ 当前 AI 服务不可用或已被管理员关闭（H1 主体依赖保护生效：识别、点评、定制食谱与咨询已停用，绝不展示预设假答案）。</span>
+        <button id="btnBannerEngine">检查 AI 引擎</button>
+      </div>
+      <main id="view" class="view"></main>
+    </div>
+
+    <nav class="tabbar">
+      <a data-view="home" class="active"><svg><use href="#ic-home"/></svg><span>今日</span></a>
+      <a data-view="report"><svg><use href="#ic-report"/></svg><span>报告</span></a>
+      <button class="tab-scan" id="tabScan"><svg><use href="#ic-scan"/></svg><span>识别</span></button>
+      <a data-view="chat"><svg><use href="#ic-chat"/></svg><span>营养师<i class="tab-sub-badge">辅</i></span></a>
+      <a data-view="me"><svg><use href="#ic-me"/></svg><span>我的</span></a>
+    </nav>
+  </section>
+
+  <!-- 全局浮层（手机底部抽屉 / 桌面居中模态） -->
+  <div id="toast" class="toast"></div>
+  <div id="sheet" class="sheet hidden"><div class="sheet-body" id="sheetBody"></div></div>
+  <div id="loading" class="loading hidden">
+    <div class="spin"></div>
+    <p id="loadingText">AI 正在识别…</p>
+    <small id="loadingSub">多模态引擎正在拆解菜品与营养结构</small>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" hidden />
+  <input type="file" id="camInput" accept="image/*" capture="environment" hidden />
+  <input type="file" id="labelInput" accept="image/*" hidden />
+</div>
+<script src="js/api.js"></script>
+<script src="js/preview-shim.js"></script>
+<script src="js/cartoon.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
